@@ -335,6 +335,51 @@ input:checked ~ .label-text {
 
 .download-link:hover { transform: translateY(-3px); box-shadow: 0 10px 25px var(--accent-soft); }
 
+/* Preview de Texto e Botão Copiar */
+.preview-text-container {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.preview-text-container h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#previewText {
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+.btn-copy {
+  width: 100%;
+  height: 40px;
+  background: var(--line);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy:hover {
+  background: var(--muted);
+  color: #000;
+}
+
 @media (max-width: 860px) {
   .workspace, .controls-grid, .actions { grid-template-columns: 1fr; }
 }

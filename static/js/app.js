@@ -112,6 +112,15 @@ function submitAction(action) {
 
     progressText.textContent = "Tudo pronto! Seu arquivo foi gerado.";
     setStatus(payload.message, "success");
+    
+    // Atualiza Preview se houver conteúdo
+    if (payload.content) {
+      document.getElementById("previewText").textContent = payload.content;
+      document.getElementById("previewContainer").hidden = false;
+    } else {
+      document.getElementById("previewContainer").hidden = true;
+    }
+
     downloadLink.href = payload.download_url;
     downloadLink.textContent = `BAIXAR ${payload.filename}`;
     downloadLink.hidden = false;
@@ -119,12 +128,28 @@ function submitAction(action) {
 
   request.onerror = () => {
     setBusy(false);
-    progressText.textContent = "Falha na comunicação com o servidor.";
-    setStatus("Erro de rede ao enviar o vídeo.", "error");
+    setStatus("Falha na conexão com o motor Dnex.", "error");
   };
 
   request.send(data);
 }
+
+// Botão Copiar para área de transferência
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const text = document.getElementById("previewText").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyBtn");
+    const originalText = btn.textContent;
+    btn.textContent = "Copiado! ✅";
+    btn.style.background = "var(--accent)";
+    btn.style.color = "#000";
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.background = "var(--line)";
+      btn.style.color = "#fff";
+    }, 2000);
+  });
+});
 
 videoInput.addEventListener("change", updatePreview);
 

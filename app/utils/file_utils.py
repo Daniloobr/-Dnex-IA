@@ -29,3 +29,22 @@ def formatar_tempo(segundos: float) -> str:
     minutos = (segundos % 3600) // 60
     segs = segundos % 60
     return f"{horas:02d}:{minutos:02d}:{segs:02d}.{milisegundos:03d}"
+
+def limpar_arquivos_antigos(diretorio: Path, horas: int = 24):
+    """
+    Remove arquivos que foram criados há mais de X horas.
+    Mantém o servidor limpo e respeita a privacidade.
+    """
+    import time
+    agora = time.time()
+    limite = horas * 3600
+    
+    for arquivo in diretorio.glob("*"):
+        if arquivo.name == ".gitkeep": continue
+        if arquivo.is_file():
+            idade = agora - arquivo.stat().st_mtime
+            if idade > limite:
+                try:
+                    arquivo.unlink()
+                except Exception:
+                    pass

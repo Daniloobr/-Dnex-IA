@@ -52,10 +52,21 @@ def processar_video():
         else:
             return jsonify({"ok": False, "error": "Comando desconhecido."}), 400
 
+        # 3. Limpeza de arquivos antigos no servidor (Faxina)
+        from app.utils.file_utils import limpar_arquivos_antigos
+        limpar_arquivos_antigos(config.PASTA_SAIDA)
+
+        # 4. Lê um pedaço do conteúdo para o preview (se for texto/srt)
+        conteudo_preview = ""
+        if caminho_saida.suffix in [".txt", ".srt"]:
+            texto_completo = caminho_saida.read_text(encoding="utf-8")
+            conteudo_preview = texto_completo[:1000] # Primeiros 1000 caracteres
+
         return jsonify({
             "ok": True,
             "message": mensagem,
             "filename": caminho_saida.name,
+            "content": conteudo_preview,
             "download_url": url_for("principal.baixar_arquivo", nome_arquivo=caminho_saida.name)
         })
 
