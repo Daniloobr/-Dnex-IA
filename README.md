@@ -27,33 +27,37 @@ A maioria das ferramentas de transcrição são complexas, caras ou exigem que v
 ## 🚀 Começando em 3 minutos
 
 ### 1. Preparando o Terreno
-Você só precisa do Python e do FFmpeg (o motor de vídeo) instalados.
-No Windows, instale o FFmpeg rapidinho via terminal:
-```bash
-winget install ffmpeg
-```
+Você só precisa do Python e do FFmpeg instalados.
+No Windows: `winget install ffmpeg`.
 
 ### 2. Instalando as Ferramentas
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Decolagem!
+### 3. Primeira Decolagem
 ```bash
 python main.py
 ```
-Agora abra seu navegador em: `http://localhost:5000`
+> **Nota importante:** Na primeira vez que você solicitar uma transcrição, o Dnex IA baixará os modelos de inteligência (aprox. 100MB a 500MB). Isso acontece apenas uma vez e de forma automática!
 
 ---
 
-## 📂 Por dentro do Dnex IA (Código Humanizado)
+## 🆘 Solução de Problemas
 
-O projeto foi todo refatorado e comentado em **Português** para que você entenda cada engrenagem:
+### "O sistema diz que o FFmpeg não foi encontrado"
+Certifique-se de que instalou o FFmpeg e reiniciou seu terminal. O Dnex IA tenta localizar o executável automaticamente em pastas padrão do Windows.
 
-*   `app/api`: Onde as ordens chegam via Web.
-*   `app/services`: Onde a mágica da IA e do vídeo acontece.
-*   `app/core`: Onde guardamos o cérebro e as configurações do sistema.
-*   `app/utils`: Nossas ferramentas de apoio (FFmpeg e gestão de arquivos).
+### "Erro ao carregar o motor de IA"
+Verifique se você tem conexão com a internet na primeira execução para o download dos modelos. Garanta que a pasta `models/` tenha permissão de escrita.
+
+### "Arquivo muito grande"
+Por padrão, aceitamos vídeos de até 500MB. Se precisar de mais, edite a variável `MAX_CONTENT_LENGTH` no seu arquivo `.env`.
+
+---
+
+## 📂 Por dentro do Dnex IA
+O projeto está todo comentado em **Português**. Se você baixar o código, ele recriará as pastas `uploads/` e `outputs/` automaticamente ao iniciar.
 
 ---
 
